@@ -101,16 +101,9 @@ export function Inscription() {
         { headers: { "Content-Type": "application/json" } }
       );
 
-      if (response?.data?.statut == 200) {
+      if (response?.data?.status == 200) {
         setLoading(false);
-
-        // Redirection selon le statut choisi
-        if (statut === "veterinaire") {
-          navigation.navigate("accueilvet");
-        } else {
-          navigation.navigate("accueil");
-        }
-
+        navigation.navigate("verifieremail", { id: response.data.id,statut:statut });
       } else if (response?.data?.status == 0) {
         setLoading(false);
         setErreur(response.data.errors.email[0]);
@@ -355,7 +348,7 @@ export function Inscription() {
   );
 }
 
-// Styles
+// Garde ton style existant
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
   backButton: {

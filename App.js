@@ -43,6 +43,8 @@ import { Localisation } from './ecrans/localisation';
 import { Carne } from './ecrans/carne';
 import { History } from './ecrans/history';
 import { Accueilvet } from './ecrans/accueilvet';
+import { Marketplacevet } from './ecrans/marketplacevet';
+import { Video } from './ecrans/video';
 
 
 
@@ -131,8 +133,8 @@ function MyVetTabs() {
           }}
         />
         <Tab.Screen
-          name="Marketplace"
-          component={Marketplace}
+          name="marketplacevet"
+          component={Marketplacevet}
           options={{
             tabBarIcon: ({ color, size }) => (
               <MaterialCommunityIcons name="cart-outline" color={color} size={size} />
@@ -156,7 +158,7 @@ export default function App() {
     
       
       <NavigationContainer>
-        <Stack.Navigator initialRouteName='connexion'>
+        <Stack.Navigator initialRouteName='accueilvet'>
           <Stack.Screen 
             name="onboarding1" 
             component={Onboarding1} 
@@ -372,6 +374,13 @@ export default function App() {
           <Stack.Screen 
             name="accueilvet" 
             component={MyVetTabs} // Changement ici
+            options={{
+              headerShown: false
+            }} 
+          />
+          <Stack.Screen 
+            name="video" 
+            component={Video} // Changement ici
             options={{
               headerShown: false
             }} 

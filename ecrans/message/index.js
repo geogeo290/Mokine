@@ -32,6 +32,31 @@ export function Message({ route }) {
 
     const [recipientName, setRecipientName] = useState(recipientData?.nom || "Destinataire");
     const [recipientPP, setRecipientPP] = useState(recipientData?.pp || null);
+     const marqueCommeLu = async () => {
+if (!discussionId) return;
+  try {
+    const response = await axios.get(
+      `${API_URL}/lu/${discussionId}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+
+    console.log("Réponse marqueCommeLu:", response.data);
+
+    // ici tu peux traiter la réponse
+    // par exemple si ton API renvoie `success: true`
+    if (response.data.success) {
+      // mettre à jour l’état de tes messages
+    }
+  } catch (error) {
+    //console.error("Erreur marqueCommeLu:", error.response?.data || error.message);
+  }
+};
+ useEffect(() => {
+       marqueCommeLu();
+    }, []);
+
+
+       
 
     useEffect(() => {
         if (recipientData?.nom) setRecipientName(recipientData.nom);
@@ -56,6 +81,7 @@ export function Message({ route }) {
                     new Date(a.created_at || a.date) - new Date(b.created_at || b.date)
                 );
                 setMessages(sortedMessages);
+                console.log("Messages chargés:", sortedMessages);
             } else {
                 setMessages([]);
             }
@@ -100,7 +126,7 @@ export function Message({ route }) {
             recepteur_id: recipientData.id,
             typeContenu: 'texte',
             message: inputMessage.trim(),
-            date: new Date().toISOString(),
+            date: "À l'instant",
             isSending: true,
         };
         setMessages(prev => [...prev, tempMessage]);
@@ -113,9 +139,10 @@ export function Message({ route }) {
 
             if (response.data.success && response.data.message) {
                 // 🔥 Remplace le message temporaire par celui confirmé de l’API
-                setMessages(prev =>
-                    prev.map(msg => msg.id === tempId ? response.data.message : msg)
-                );
+                // setMessages(prev =>
+                   //  prev.map(msg => msg.id === tempId ? response.data.message : msg)
+               //  );
+                
             } else {
                 Alert.alert("Erreur", "Impossible d'envoyer le message.");
                 setMessages(prev => prev.filter(msg => msg.id !== tempId));
@@ -135,7 +162,7 @@ export function Message({ route }) {
             <View style={[styles.messageContainer, isMyMessage ? styles.sentMessage : styles.receivedMessage]}>
                 <Text style={styles.messageText}>{item.message}</Text>
                 <Text style={styles.messageDate}>
-                    {item.isSending ? "Envoi..." : new Date(item.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                   {item.date}
                 </Text>
             </View>
         );
@@ -212,10 +239,10 @@ export function Message({ route }) {
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#f5f5f5' },
     header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#0a7b46', elevation: 2 },
-    backButton: { marginRight: 10 },
-    profilePicture: { width: 40, height: 40, borderRadius: 20, marginRight: 10 },
-    headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#fff', flex: 1 },
-    headerIcons: { flexDirection: 'row' },
+    backButton: { marginRight: 10,marginTop:30 },
+    profilePicture: { width: 40, height: 40, borderRadius: 20, marginRight: 10,marginTop:30 },
+    headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#fff', flex: 1,marginTop:30 },
+    headerIcons: { flexDirection: 'row',marginTop:30 },
     headerIcon: { marginLeft: 15 },
     messageList: { paddingHorizontal: 10, paddingVertical: 10, flexGrow: 1 },
     messageContainer: { padding: 10, borderRadius: 10, maxWidth: '80%', marginBottom: 10 },

@@ -39,7 +39,7 @@ export function Profil() {
   const handleLogout = () => {
     console.log("Utilisateur déconnecté");
     setShowLogoutModal(false);
-    // navigation.navigate('Login');
+    navigation.navigate('connexion');
   };
 
   const handleCancelLogout = () => {
@@ -305,6 +305,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
+    marginTop:30,
     paddingHorizontal: 16,
     paddingVertical: 12,
     elevation: 2,

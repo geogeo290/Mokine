@@ -16,6 +16,7 @@ import { useUserStore } from "../../store"; // Assurez-vous que store/index.js e
 
 export const Verifieremail = ({ navigation, route }) => {
   const { id } = route.params;
+  const { statut } = route.params;
   const [tokenInput, setTokenInput] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -43,7 +44,12 @@ export const Verifieremail = ({ navigation, route }) => {
         setUser(response?.data?.user);
         setToken(response?.data?.token);
         setLoading(false);
-        navigation.replace("accueil");
+        if (statut === "veterinaire") {
+          navigation.navigate("accueilvet");
+        } else {
+          navigation.navigate("Homepage");
+        }
+        
       } else {
         setLoading(false);
         Alert.alert("Erreur", response?.data?.message || "Code invalide");

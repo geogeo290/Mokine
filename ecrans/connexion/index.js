@@ -75,7 +75,7 @@ export function Connexion() {
         if (data?.user?.statut === "veterinaire") {
           navigation.navigate("accueilvet");
         } else {
-          navigation.navigate("accueil");
+          navigation.navigate("Homepage");
         }
       } else {
         setApiError(data?.message || "Identifiants incorrects");

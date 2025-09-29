@@ -84,7 +84,7 @@ export function Discussions() {
       <ScrollView style={styles.discussionsList}>
         {discussions.map((item) => {
           const interlocuteur = item.interlocuteur;
-          const lastMessage = item.dernierMessage?.message || '';
+          const lastMessage = item.dernierMessage || '';
           const lastMessageTime = item.dateDernierMessage || '';
           const unreadCount = user.id < interlocuteur.id ? item.nonlupetit : item.nonlugrand;
 
@@ -142,6 +142,7 @@ const styles = StyleSheet.create({
     elevation: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
+    marginTop:30,
     shadowOpacity: 0.1,
     shadowRadius: 2,
   },
